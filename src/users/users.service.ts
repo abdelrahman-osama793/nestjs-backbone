@@ -101,7 +101,7 @@ export class UsersService {
 
       Object.assign(user, attrs);
 
-      this.userRepository.save(user);
+      await this.userRepository.save(user);
 
       return { message: 'User updated successfully' };
 

@@ -2,6 +2,8 @@ import { Body, ClassSerializerInterceptor, Controller, Delete, Get, Param, Patch
 import { CreateUserDto } from './dtos/create-user.dto.js';
 import { UsersService } from './users.service.js';
 import { UpdateUserDto } from './dtos/update-user.dto.js';
+import { Serialize } from '../interceptors/serialize.interceptor.js';
+import { UserDto } from './dtos/user.dto.js';
 
 // Controller is a decorator that marks the UsersController class as a controller that can handle incoming HTTP requests. 
 // The 'users' parameter specifies the route prefix for all routes defined in this controller.
@@ -17,9 +19,9 @@ export class UsersController {
     return response;
   }
   
-  // UseInterceptors is a decorator that applies the ClassSerializerInterceptor to the findUserByEmail method.
-  // This interceptor automatically transforms the User entity into a plain JavaScript object and excludes any properties marked with the @Exclude() decorator.
-  @UseInterceptors(ClassSerializerInterceptor)
+  // The @Serialize(UserDto) decorator is used to apply the SerializeInterceptor to the findUserByEmail method.
+  // This means that the response from this method will be transformed into an instance of the UserDto class before being sent back to the client.
+  @Serialize(UserDto)
   @Get('/emails')
   async findUserByEmail(@Query('email') email: string) {
     const user = await this.UsersService.findByEmail(email);
@@ -27,7 +29,7 @@ export class UsersController {
     return user;
   }
 
-  @UseInterceptors(ClassSerializerInterceptor)
+  @Serialize(UserDto)
   @Get('/:id')
   async findUser(@Param('id') id: string) {
     const user = await this.UsersService.findOne(parseInt(id));
@@ -35,7 +37,7 @@ export class UsersController {
     return user;
   }
 
-  @UseInterceptors(ClassSerializerInterceptor)
+  @Serialize(UserDto)
   @Get()
   async findAllUsers() {
     const users = await this.UsersService.findAll();
