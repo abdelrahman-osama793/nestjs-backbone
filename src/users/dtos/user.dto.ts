@@ -6,6 +6,11 @@ export class UserDto {
   id: number;
 
   @Expose()
-  email: string;
+  firstName: string;
 
+  @Expose()
+  lastName: string;
+
+  @Expose()
+  email: string;
 }

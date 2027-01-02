@@ -16,6 +16,15 @@ export class User {
   @Column()
   password: string;
 
+  @Column()
+  firstName: string;
+
+  @Column()
+  lastName: string;
+
+  @Column({ default: false })
+  isEmailVerified: boolean;
+
   
   // Hooks are special methods that are called automatically by TypeORM at specific points in the lifecycle of an entity.
   // They are not executed if we use save() method of the repository, but they are executed if we use create(), update(), or remove() methods of the repository.
