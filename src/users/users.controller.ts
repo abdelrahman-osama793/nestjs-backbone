@@ -1,5 +1,4 @@
-import { Body, ClassSerializerInterceptor, Controller, Delete, Get, Param, Patch, Post, Query, UseInterceptors } from '@nestjs/common';
-import { CreateUserDto } from './dtos/create-user.dto.js';
+import { Body, Controller, Delete, Get, Param, Patch, Query } from '@nestjs/common';
 import { UsersService } from './users.service.js';
 import { UpdateUserDto } from './dtos/update-user.dto.js';
 import { Serialize } from '../interceptors/serialize.interceptor.js';
@@ -11,20 +10,13 @@ import { UserDto } from './dtos/user.dto.js';
 export class UsersController {
 
   constructor(private UsersService: UsersService) {}
-
-  @Post('/signup')
-  async CreateUser(@Body() body: CreateUserDto) {
-    const response = await this.UsersService.create(body.email, body.password);
-
-    return response;
-  }
   
   // The @Serialize(UserDto) decorator is used to apply the SerializeInterceptor to the findUserByEmail method.
   // This means that the response from this method will be transformed into an instance of the UserDto class before being sent back to the client.
   @Serialize(UserDto)
   @Get('/emails')
   async findUserByEmail(@Query('email') email: string) {
-    const user = await this.UsersService.findByEmail(email);
+    const user = await this.UsersService.searchUsersByEmail(email);
 
     return user;
   }
